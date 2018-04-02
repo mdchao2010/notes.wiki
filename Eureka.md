@@ -27,23 +27,27 @@ eureka.instance.leaseRenewalIntervalInSeconds
 
 (1) Eureka Server端：配置关闭自我保护，并按需配置Eureka Server清理无效节点的时间间隔。
 
-`eureka.server.enable-self-preservation          # 设为false，关闭自我保护
-eureka.server.eviction-interval-timer-in-ms     # 清理间隔（单位毫秒，默认是60*1000）
+`
+eureka.server.enable-self-preservation          # 设为false，关闭自我保护  
+eureka.server.eviction-interval-timer-in-ms     # 清理间隔（单位毫秒，默认是60*1000  
 `
 
 (2) Eureka Client端：配置开启健康检查，并按需配置续约更新时间和到期时间。
 
-`eureka.client.healthcheck.enabled           # 开启健康检查（需要spring-boot-starter-actuator依赖）
+`
+eureka.client.healthcheck.enabled           # 开启健康检查（需要spring-boot-starter-actuator依赖）
 eureka.instance.lease-renewal-interval-in-seconds       # 续约更新时间间隔（默认30秒）
-eureka.instance.lease-expiration-duration-in-seconds    # 续约到期时间（默认90秒）`
+eureka.instance.lease-expiration-duration-in-seconds    # 续约到期时间（默认90秒）
+`
 
 示例：
 服务器端配置：
-
-`eureka:
+`
+eureka:
 server:
 enable-self-preservation: false
-eviction-interval-timer-in-ms: 4000`
+eviction-interval-timer-in-ms: 4000
+`
 
 客户端配置：
 
