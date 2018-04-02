@@ -28,7 +28,8 @@ eureka.instance.leaseRenewalIntervalInSeconds
 (1) Eureka Server端：配置关闭自我保护，并按需配置Eureka Server清理无效节点的时间间隔。
 
 `eureka.server.enable-self-preservation          # 设为false，关闭自我保护
-eureka.server.eviction-interval-timer-in-ms     # 清理间隔（单位毫秒，默认是60*1000）`
+eureka.server.eviction-interval-timer-in-ms     # 清理间隔（单位毫秒，默认是60*1000）
+`
 
 (2) Eureka Client端：配置开启健康检查，并按需配置续约更新时间和到期时间。
 
