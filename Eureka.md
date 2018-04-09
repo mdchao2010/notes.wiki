@@ -57,3 +57,4 @@ lease-renewal-interval-in-seconds: 10`
 spring-cloud-eureka Demo
 [Demo1](https://yujunhao8831.github.io/2017/05/27/Spring-Cloud-Eureka-%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/)
 [Demo2](https://my.oschina.net/u/1024107/blog/868308)
+[properties](https://www.jianshu.com/p/2c1bdd80fe6c)
