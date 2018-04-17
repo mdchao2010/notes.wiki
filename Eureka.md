@@ -114,3 +114,48 @@ management:
     redis:
       enabled: false
 ```
+### Zuul
+```
+eureka:
+  instance:
+    hostname: ${spring.cloud.client.ipAddress}
+    instance-id: ${spring.application.name}:${spring.cloud.client.ipAddress}:${server.port}
+    lease-renewal-interval-inSeconds: 10
+    lease-expiration-duration-in-seconds: 30
+    prefer-ip-address: true
+  client:
+    initialInstanceInfoReplicationIntervalSeconds: 15
+    healthcheck:
+      enabled: true
+    serviceUrl:
+      defaultZone: http://peer1:9001/eureka/,http://peer2:9001/eureka/
+    registry-fetch-interval-seconds: 5
+zuul:
+  retryable: true
+  ribbon:
+    eager-load:
+      enable: true
+hystrix:
+  command:
+    default:
+      execution:
+        timeout:
+        isolation:
+          strategy: THREAD
+          thread:
+            timeoutInMilliseconds: 1200000
+
+feign:
+  hystrix:
+   enabled: true
+
+ribbon:
+  ServerListRefreshInterval: 2000
+  retryableStatusCodes: 500
+  MaxAutoRetries: 4
+  MaxAutoRetriesNextServer: 4
+  EnablePrimeConnections: true
+  ReadTimeout: 1200000
+  ConnectTimeout: 30000
+  eureka:
+    enable: true
