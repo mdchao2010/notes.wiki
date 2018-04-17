@@ -11,45 +11,46 @@ eureka.instance.instance-id=${spring.cloud.client.ipAddress}:${spring.applicatio
 ***
 这里注意project.version是引用maven里面的属性，因为springboot的parent包将maven中默认的${*}修改成了@*@，所以引用maven属性要用@@，而其他的比如server.port本来就是springboot的属性，直接${}。  
 ### 如何解决Eureka注册服务慢的问题  
-`
+```
 #可以使用这个配置项，指定多少秒的刷新频率，eureka默认的服务与注册中心的心跳频率是30s
 #作为实例还涉及到与注册中心的周期性心跳，默认持续时间为30秒（通过serviceUrl）。在实例、服务器、客户端都在本地缓存中具有相同的元数据之前，服务不可用于客户端发现（所以可能需要3次心跳）。你可以使用eureka.instance.leaseRenewalIntervalInSeconds 配置，这将加快客户端连接到其他服务的过程。在生产中，最好坚持使用默认值，因为在服务器内部有一些计算，他们对续约做出假设。
 eureka.instance.leaseRenewalIntervalInSeconds
-`
+```
 ### 如何解决Eureka Server不踢出已关停的节点的问题
 在开发过程中，我们常常希望Eureka Server能够迅速有效地踢出已关停的节点，但是新手由于Eureka自我保护模式，以及心跳周期长的原因，常常会遇到Eureka Server不踢出已关停的节点的问题。解决方法如下：  
 (1) Eureka Server端：配置关闭自我保护，并按需配置Eureka Server清理无效节点的时间间隔。  
-`eureka.server.enable-self-preservation          # 设为false，关闭自我保护
+```
+eureka.server.enable-self-preservation          # 设为false，关闭自我保护
 eureka.server.eviction-interval-timer-in-ms     # 清理间隔（单位毫秒，默认是60*1000）
-`
+```
 
 (2) Eureka Client端：配置开启健康检查，并按需配置续约更新时间和到期时间。
 
-`
+```
 eureka.client.healthcheck.enabled           # 开启健康检查（需要spring-boot-starter-actuator依赖）
 eureka.instance.lease-renewal-interval-in-seconds       # 续约更新时间间隔（默认30秒）
 eureka.instance.lease-expiration-duration-in-seconds    # 续约到期时间（默认90秒）
-`
+```
 
 示例：
 服务器端配置：
-`
+```
 eureka:
-server:
-enable-self-preservation: false
-eviction-interval-timer-in-ms: 4000
-`
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 4000
+```
 
 客户端配置：
-
-`eureka:
-client:
-healthcheck:
-enabled: true
-instance:
-lease-expiration-duration-in-seconds: 30 
-lease-renewal-interval-in-seconds: 10`
-
+```
+eureka:
+  client:
+    healthcheck:
+      enabled: true
+  instance:
+    lease-expiration-duration-in-seconds: 30 
+    lease-renewal-interval-in-seconds: 10`
+```
 注意：
 更改Eureka更新频率将打破服务器的自我保护功能，生产环境下不建议自定义这些配置。
 详见：https://github.com/spring-cloud/spring-cloud-netflix/issues/373
@@ -58,3 +59,29 @@ spring-cloud-eureka Demo
 [Demo1](https://yujunhao8831.github.io/2017/05/27/Spring-Cloud-Eureka-%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/)
 [Demo2](https://my.oschina.net/u/1024107/blog/868308)
 [properties](https://www.jianshu.com/p/2c1bdd80fe6c)
+
+server:
+```
+eureka:
+  instance:
+     hostname: ${spring.cloud.client.ipAddress}
+     instance-id: ${spring.cloud.client.ipAddress}:${server.port}
+     lease-renewal-interval-inSeconds: 10
+     lease-expiration-duration-in-seconds: 30
+     prefer-ip-address: true
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    healthcheck:
+      enabled: true
+    initialInstanceInfoReplicationIntervalSeconds: 15
+    serviceUrl:
+      defaultZone: http://nepsd-infra-eureka1:9001/eureka/,http://nepsd-infra-eureka2:9001/eureka/
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000
+#    response-cache-update-interval-ms: 500
+    use-read-only-response-cache: false
+    response-cache-auto-expiration-in-seconds: 30
+    renewalPercentThreshold: 0.49
+```
