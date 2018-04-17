@@ -60,7 +60,7 @@ spring-cloud-eureka Demo
 [Demo2](https://my.oschina.net/u/1024107/blog/868308)
 [properties](https://www.jianshu.com/p/2c1bdd80fe6c)
 
-server:
+###server:
 ```
 eureka:
   instance:
@@ -84,4 +84,33 @@ eureka:
     use-read-only-response-cache: false
     response-cache-auto-expiration-in-seconds: 30
     renewalPercentThreshold: 0.49
+```
+###client
+```
+server:
+  context-path: /
+eureka:
+  instance:
+    hostname: ${spring.cloud.client.ipAddress}
+    instance-id: ${spring.application.name}:${spring.cloud.client.ipAddress}:${server.port}
+    statusPageUrlPath: ${server.context-path}/info
+    healthCheckUrlPath: ${server.context-path}/health
+    lease-renewal-interval-inSeconds: 10
+    lease-expiration-duration-in-seconds: 30
+    prefer-ip-address: true
+    metadata-map:
+      management.context-path: ${server.context-path}
+  client:
+    initialInstanceInfoReplicationIntervalSeconds: 15
+    healthcheck:
+      enabled: true
+    serviceUrl:
+      defaultZone: http://nepsd-infra-eureka1:9001/eureka/,http://nepsd-infra-eureka2:9001/eureka/
+
+management:
+  health:
+    rabbit:
+      enabled: false
+    redis:
+      enabled: false
 ```
