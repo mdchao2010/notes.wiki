@@ -76,7 +76,7 @@ eureka:
       enabled: true
     initialInstanceInfoReplicationIntervalSeconds: 15
     serviceUrl:
-      defaultZone: http://nepsd-infra-eureka1:9001/eureka/,http://nepsd-infra-eureka2:9001/eureka/
+      defaultZone: http://peer1:9001/eureka/,http://peer2:9001/eureka/
   server:
     enable-self-preservation: false
     eviction-interval-timer-in-ms: 5000
