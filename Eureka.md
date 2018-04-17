@@ -60,7 +60,7 @@ spring-cloud-eureka Demo
 [Demo2](https://my.oschina.net/u/1024107/blog/868308)
 [properties](https://www.jianshu.com/p/2c1bdd80fe6c)
 
-###server:
+### server:
 ```
 eureka:
   instance:
@@ -85,7 +85,7 @@ eureka:
     response-cache-auto-expiration-in-seconds: 30
     renewalPercentThreshold: 0.49
 ```
-###client
+### client
 ```
 server:
   context-path: /
@@ -105,7 +105,7 @@ eureka:
     healthcheck:
       enabled: true
     serviceUrl:
-      defaultZone: http://nepsd-infra-eureka1:9001/eureka/,http://nepsd-infra-eureka2:9001/eureka/
+      defaultZone: http://peer1:9001/eureka/,http://peer2:9001/eureka/
 
 management:
   health:
