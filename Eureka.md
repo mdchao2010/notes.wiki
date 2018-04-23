@@ -131,11 +131,23 @@ eureka:
       defaultZone: http://peer1:9001/eureka/,http://peer2:9001/eureka/
     registry-fetch-interval-seconds: 5
 zuul:
+  host:
+    max-total-connections: 5000
+    max-per-route-connections: 5
+  ribbon-isolation-strategy: THREAD
+  thread-pool:
+    use-separate-thread-pools: true
+    thread-pool-key-prefix: zuulgw
   retryable: true
   ribbon:
     eager-load:
       enable: true
 hystrix:
+  threadpool:
+    default:
+      coreSize: 20
+      maximumSize: 1000
+      allowMaximumSizeToDivergeFromCoreSize: true
   command:
     default:
       execution:
@@ -145,17 +157,23 @@ hystrix:
           thread:
             timeoutInMilliseconds: 1200000
 
-feign:
-  hystrix:
-   enabled: true
+#feign:
+##  client:
+##    config:
+##      default:
+##        connectTimeout: 5000
+##        readTimeout: 5000
+##        loggerLevel: BASIC
+#  hystrix:
+#   enabled: true
 
 ribbon:
   ServerListRefreshInterval: 2000
-  retryableStatusCodes: 500
-  MaxAutoRetries: 4
-  MaxAutoRetriesNextServer: 4
+  retryableStatusCodes: 404,502
+  MaxAutoRetries: 1
+  MaxAutoRetriesNextServer: 3
   EnablePrimeConnections: true
-  ReadTimeout: 1200000
-  ConnectTimeout: 30000
+  ReadTimeout: 300000
+  ConnectTimeout: 300000
   eureka:
     enable: true
